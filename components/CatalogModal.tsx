@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   X, Search, Globe, ShieldCheck, CheckCircle2,
   ExternalLink, MapPin, MessageCircle, ArrowRight,
-  Info
+  Info, Zap
 } from 'lucide-react';
 import { SERVICES, COUNTRIES, renderIcon, WHATSAPP_CONTACT } from '../constants';
 import { Service, Country } from '../types';
@@ -303,12 +303,34 @@ const CatalogModal: React.FC<CatalogModalProps> = ({
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-4">
                             {user ? (
                                 <button
-                                    disabled={isGenerating || (quota && (quota.allowed - quota.used) <= 0)}
-                                    onClick={handleGenerate}
-                                    className="flex-1 sm:flex-none flex items-center justify-center gap-3 px-10 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-2xl transition-all shadow-[0_0_30px_rgba(16,185,129,0.3)] group hover:scale-105 disabled:opacity-50 disabled:scale-100"
+                                    disabled={isGenerating}
+                                    onClick={() => {
+                                        if (quota && (quota.allowed - quota.used) <= 0) {
+                                            const text = `Hello, my username is ${user.username}. I would like to buy more credit for number generation.`;
+                                            window.open(`https://wa.me/${WHATSAPP_CONTACT}?text=${encodeURIComponent(text)}`, '_blank');
+                                        } else {
+                                            handleGenerate();
+                                        }
+                                    }}
+                                    className={`flex-1 sm:flex-none flex items-center justify-center gap-3 px-10 py-4 font-bold rounded-2xl transition-all group hover:scale-105 disabled:opacity-50 disabled:scale-100 ${
+                                        (quota && (quota.allowed - quota.used) <= 0)
+                                        ? 'bg-amber-600 hover:bg-amber-500 text-white shadow-[0_0_30px_rgba(217,119,6,0.3)]'
+                                        : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-[0_0_30px_rgba(16,185,129,0.3)]'
+                                    }`}
                                 >
-                                    {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : (quota && (quota.allowed - quota.used) <= 0) ? 'No Quota Left' : 'Generate Number Now'}
-                                    {!isGenerating && <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
+                                    {isGenerating ? (
+                                        <Loader2 className="w-5 h-5 animate-spin" />
+                                    ) : (quota && (quota.allowed - quota.used) <= 0) ? (
+                                        <>
+                                            <Zap className="w-5 h-5" />
+                                            Buy Credit to Continue
+                                        </>
+                                    ) : (
+                                        <>
+                                            Generate Number Now
+                                            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                        </>
+                                    )}
                                 </button>
                             ) : (
                                 <button
@@ -321,7 +343,19 @@ const CatalogModal: React.FC<CatalogModalProps> = ({
                             )}
                             <div className="flex flex-col items-center sm:items-end gap-1">
                                 <p className="text-[10px] text-zinc-500 font-medium">Best Price in Kenya</p>
-                                {user && <p className="text-[10px] text-emerald-500 font-bold">Quota: {(quota?.allowed || 0) - (quota?.used || 0)} left</p>}
+                                {user && (
+                                    <p className="text-[10px] text-emerald-500 font-bold">
+                                        Quota: {(quota?.allowed || 0) - (quota?.used || 0)} left
+                                        <a
+                                            href={`https://wa.me/${WHATSAPP_CONTACT}?text=${encodeURIComponent(`Hello, my username is ${user.username}. I would like to buy more credit for number generation.`)}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="ml-1 hover:underline text-amber-500"
+                                        >
+                                            (Buy More)
+                                        </a>
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MessageSquare, Menu, X, Smartphone, LogIn, LogOut, User, LayoutDashboard } from 'lucide-react';
+import { MessageSquare, Menu, X, Smartphone, LogIn, LogOut, User, LayoutDashboard, Zap } from 'lucide-react';
 import { WHATSAPP_CONTACT, renderIcon } from '../constants';
 import { useCurrency } from '../context/CurrencyContext';
 import { useAuth } from '../context/AuthContext';
@@ -105,6 +105,18 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </button>
               )}
 
+              {user && (
+                <a
+                  href={`https://wa.me/${WHATSAPP_CONTACT}?text=${encodeURIComponent(`Hello, my username is ${user.username}. I would like to buy more credit for number generation.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-500/20 text-emerald-500 text-sm font-bold hover:bg-emerald-500/10 transition-all"
+                >
+                  <Zap className="w-4 h-4" />
+                  Buy Credit
+                </a>
+              )}
+
               <Link
                 to="/app"
                 className="bg-white text-black hover:bg-zinc-200 px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center gap-2"
@@ -182,6 +194,19 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               >
                 Logout
               </button>
+              )}
+
+              {user && (
+                <a
+                  href={`https://wa.me/${WHATSAPP_CONTACT}?text=${encodeURIComponent(`Hello, my username is ${user.username}. I would like to buy more credit for number generation.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center gap-2 px-3 py-3 rounded-md text-base font-medium text-emerald-500 hover:bg-zinc-900"
+                >
+                  <Zap className="w-5 h-5" />
+                  Buy Credit
+                </a>
               )}
 
               <Link
