@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import {
   RefreshCcw, Phone, MessageSquare, Clock,
   CheckCircle2, AlertCircle, Shield, LayoutDashboard,
-  Smartphone, Globe
+  Smartphone, Globe, Zap
 } from 'lucide-react';
 import { SERVICES, COUNTRIES, WHATSAPP_CONTACT } from '../constants';
 
@@ -231,9 +231,21 @@ const Dashboard: React.FC = () => {
             <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-1">Numbers Used</p>
             <p className="text-2xl font-mono font-bold text-white">{quota?.used || 0}</p>
           </div>
-          <div className="bg-zinc-900 border border-white/5 p-4 rounded-3xl">
+          <div className="bg-zinc-900 border border-white/5 p-4 rounded-3xl relative overflow-hidden group">
             <p className="text-[10px] text-zinc-500 uppercase font-bold tracking-widest mb-1">Quota Left</p>
-            <p className="text-2xl font-mono font-bold text-emerald-500">{(quota?.allowed || 0) - (quota?.used || 0)}</p>
+            <div className="flex items-end justify-between">
+              <p className="text-2xl font-mono font-bold text-emerald-500">{(quota?.allowed || 0) - (quota?.used || 0)}</p>
+              <a
+                href={`https://wa.me/${WHATSAPP_CONTACT}?text=${encodeURIComponent(`Hello, my username is ${user.username}. I would like to buy more credit for number generation.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10px] text-amber-500 hover:underline flex items-center gap-1 font-bold"
+              >
+                <Zap className="w-3 h-3" />
+                Buy More
+              </a>
+            </div>
+            <div className="absolute inset-0 bg-emerald-500/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 pointer-events-none" />
           </div>
         </div>
       </div>
